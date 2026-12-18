@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { Copy, Pencil, Send, Trash2 } from 'lucide-svelte';
+  import { BookmarkPlus, Copy, Pencil, Send, Trash2 } from 'lucide-svelte';
   import AddPosition from '../components/AddPosition.svelte';
   import PackList from '../components/PackList.svelte';
+  import TodoList from '../components/TodoList.svelte';
   import TripTag from '../components/TripTag.svelte';
   import { newId, type Trip } from '../lib/domain/types';
-  import { app, currentTrip, deleteItem, go, saveTrip } from '../lib/state.svelte';
+  import { app, currentTrip, deleteItem, go, saveTemplate, saveTrip } from '../lib/state.svelte';
   import TripEditor from './TripEditor.svelte';
 
   let trip = $derived(currentTrip());
@@ -22,6 +23,13 @@
     await saveTrip(copy);
     go('trip', copy.id);
   }
+  let savedTpl = $state(false);
+  async function asTemplate() {
+    const t = trip!;
+    const productIds = [...new Set(t.positions.map((p) => p.productId).filter((id): id is string => !!id))];
+    await saveTemplate({ id: newId(), name: t.name, productIds, todos: t.todos.map((d) => d.text) });
+    savedTpl = true;
+  }
   async function del() {
     await deleteItem('trips', trip!.id);
     go('trips');
@@ -33,6 +41,7 @@
     <button class="btn primary"><Send size={16} strokeWidth={1.5} />Aufs Handy senden</button>
     <button class="btn secondary" aria-label="Reise bearbeiten" onclick={() => (editing = true)}><Pencil size={16} strokeWidth={1.5} />Bearbeiten</button>
     <button class="btn secondary" onclick={duplicate}><Copy size={16} strokeWidth={1.5} />Nochmal so</button>
+    <button class="btn secondary" onclick={asTemplate} disabled={savedTpl}><BookmarkPlus size={16} strokeWidth={1.5} />{savedTpl ? 'Vorlage gespeichert' : 'Als Vorlage speichern'}</button>
     <button class="btn quiet danger" aria-label="Reise löschen" title="Reise löschen" onclick={() => (confirmDelete = true)}><Trash2 size={16} strokeWidth={1.5} /></button>
   </TripTag>
 
@@ -45,6 +54,8 @@
   {/if}
 
   <PackList {trip} persons={app.persons} onchange={saveTrip} onadd={() => (adding = true)} />
+
+  <TodoList {trip} />
 
   {#if editing}<TripEditor {trip} onclose={() => (editing = false)} />{/if}
   {#if adding}

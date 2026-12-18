@@ -3,6 +3,8 @@
   import Sidebar from './components/Sidebar.svelte';
   import PersonsView from './views/PersonsView.svelte';
   import ProductsView from './views/ProductsView.svelte';
+  import TemplatesView from './views/TemplatesView.svelte';
+  import TodosView from './views/TodosView.svelte';
   import TripView from './views/TripView.svelte';
   import TripsView from './views/TripsView.svelte';
   import { requestPersist } from './lib/db';
@@ -23,6 +25,8 @@
           {#if app.view === 'products'}<ProductsView />
           {:else if app.view === 'persons'}<PersonsView />
           {:else if app.view === 'trip'}<TripView />
+          {:else if app.view === 'templates'}<TemplatesView />
+          {:else if app.view === 'todos'}<TodosView />
           {:else}<TripsView />{/if}
         </div>
       {/key}

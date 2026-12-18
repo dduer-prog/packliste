@@ -1,6 +1,7 @@
 <script lang="ts">
   import Dialog from '../components/Dialog.svelte';
-  import { buildPositions, recompute, syncPersons, tripDays } from '../lib/domain/suggest';
+  import { defaultTodos } from '../lib/domain/seed';
+import { buildPositions, recompute, syncPersons, tripDays } from '../lib/domain/suggest';
   import { newId, type Trip } from '../lib/domain/types';
   import { app, go, saveTrip } from '../lib/state.svelte';
 
@@ -40,7 +41,7 @@
       const tpl = app.templates.find((x) => x.id === t.templateId);
       const products = tpl ? app.products.filter((p) => tpl.productIds.includes(p.id)) : app.products;
       t.positions = buildPositions(products, app.persons, t);
-      t.todos = (tpl?.todos ?? []).map((text) => ({ id: newId(), text, done: false }));
+      t.todos = (tpl ? tpl.todos : defaultTodos).map((text) => ({ id: newId(), text, done: false }));
       await saveTrip(t);
       go('trip', t.id);
       onclose();
