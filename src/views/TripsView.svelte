@@ -33,12 +33,17 @@
       <div class="cards">
         {#each sec.list as t, i (t.id)}
           {@const p = progress(t.positions)}
+          <div class="cell">
           <button class="card trip rise" style:animation-delay="{Math.min(i, 5) * 50}ms" onclick={() => go('trip', t.id)}>
             <span class="name">{t.name}</span>
             <span class="mono">{t.start ? `${de(t.start)} · ` : ''}{t.days} {t.days === 1 ? 'Tag' : 'Tage'}</span>
             <span class="bar" aria-hidden="true"><i style:width="{p.pct}%"></i></span>
             <span class="hint num">{p.done} von {p.total} gepackt</span>
           </button>
+          {#if sec.title === 'Vergangen' && !t.positions.some((x) => x.review)}
+            <button class="btn quiet review" onclick={() => go('review', t.id)}>Kurzer Rückblick?</button>
+          {/if}
+          </div>
         {/each}
       </div>
     </section>
@@ -60,6 +65,8 @@
     transition: transform 140ms var(--ease), box-shadow 150ms var(--ease);
   }
   .trip:hover { box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line); }
+  .cell { display: flex; flex-direction: column; gap: 4px; }
+  .review { align-self: flex-start; }
   .trip:active { transform: scale(0.98); }
   .name { font: 400 26px/1.1 var(--serif); }
   .bar { display: block; width: 100%; height: 6px; margin: 12px 0 4px; border-radius: 6px; background: var(--raised); overflow: hidden; }

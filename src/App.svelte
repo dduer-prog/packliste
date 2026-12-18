@@ -4,6 +4,7 @@
   import MobileView from './views/MobileView.svelte';
   import PersonsView from './views/PersonsView.svelte';
   import ProductsView from './views/ProductsView.svelte';
+  import ReviewView from './views/ReviewView.svelte';
   import TemplatesView from './views/TemplatesView.svelte';
   import TodosView from './views/TodosView.svelte';
   import TripView from './views/TripView.svelte';
@@ -34,6 +35,7 @@
           {:else if app.view === 'trip'}<TripView />
           {:else if app.view === 'templates'}<TemplatesView />
           {:else if app.view === 'todos'}<TodosView />
+          {:else if app.view === 'review'}<ReviewView />
           {:else}<TripsView />{/if}
         </div>
       {/key}

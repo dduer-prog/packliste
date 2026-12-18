@@ -7,7 +7,7 @@
   import TodoList from '../components/TodoList.svelte';
   import TripTag from '../components/TripTag.svelte';
   import { isComplete } from '../lib/domain/progress';
-  import { newId, type Trip } from '../lib/domain/types';
+  import { newId, type Position, type Trip } from '../lib/domain/types';
   import { app, currentTrip, deleteItem, go, saveTemplate, saveTrip } from '../lib/state.svelte';
   import TripEditor from './TripEditor.svelte';
 
@@ -26,6 +26,20 @@
     };
     await saveTrip(copy);
     go('trip', copy.id);
+  }
+  // Hinweis aus dem letzten Rückblick, bis die Menge von Hand geändert wurde
+  const hint = (p: Position) => {
+    const r = app.products.find((x) => x.id === p.productId)?.lastReview;
+    if (!r || r.tripId === trip?.id || p.manual) return null;
+    const d = r.missing - r.unused;
+    return d ? { d, text: d > 0 ? `Letztes Mal ${d} zu wenig` : `Letztes Mal ${-d} unbenutzt` } : null;
+  };
+  function applyHint(p: Position, d: number) {
+    const t = $state.snapshot(trip!) as Trip;
+    const x = t.positions.find((y) => y.id === p.id)!;
+    x.qty = Math.max(0, x.qty + d);
+    x.manual = true;
+    change(t);
   }
   let party = $state(false);
   // Feier genau einmal pro vollständigem Abhaken; To-dos zählen nicht mit
@@ -65,7 +79,12 @@
     </div>
   {/if}
 
-  <PackList {trip} persons={app.persons} onchange={change} onadd={() => (adding = true)} />
+  <PackList {trip} persons={app.persons} onchange={change} onadd={() => (adding = true)}>
+    {#snippet rowNote(p)}
+      {@const h = hint(p)}
+      {#if h}<span class="note">{h.text} <button class="link" onclick={() => applyHint(p, h.d)}>übernehmen</button></span>{/if}
+    {/snippet}
+  </PackList>
 
   <TodoList {trip} />
 
@@ -84,4 +103,7 @@
 <style>
   .confirm { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
   .confirm span { flex: 1; }
+  .note { font-size: 12px; line-height: 16px; color: var(--accent); }
+  .link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; font-size: 12px; }
+  .link:hover { color: var(--accent-press, #85505a); }
 </style>
