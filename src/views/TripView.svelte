@@ -1,9 +1,11 @@
 <script lang="ts">
   import { BookmarkPlus, Copy, Pencil, Send, Trash2 } from 'lucide-svelte';
   import AddPosition from '../components/AddPosition.svelte';
+  import Finale from '../components/Finale.svelte';
   import PackList from '../components/PackList.svelte';
   import TodoList from '../components/TodoList.svelte';
   import TripTag from '../components/TripTag.svelte';
+  import { isComplete } from '../lib/domain/progress';
   import { newId, type Trip } from '../lib/domain/types';
   import { app, currentTrip, deleteItem, go, saveTemplate, saveTrip } from '../lib/state.svelte';
   import TripEditor from './TripEditor.svelte';
@@ -22,6 +24,14 @@
     };
     await saveTrip(copy);
     go('trip', copy.id);
+  }
+  let party = $state(false);
+  // Feier genau einmal pro vollständigem Abhaken; To-dos zählen nicht mit
+  function change(t: Trip) {
+    const done = isComplete(t.positions);
+    if (done && !t.celebrated) party = true;
+    t.celebrated = done && (t.celebrated || party);
+    return saveTrip(t);
   }
   let savedTpl = $state(false);
   async function asTemplate() {
@@ -53,9 +63,11 @@
     </div>
   {/if}
 
-  <PackList {trip} persons={app.persons} onchange={saveTrip} onadd={() => (adding = true)} />
+  <PackList {trip} persons={app.persons} onchange={change} onadd={() => (adding = true)} />
 
   <TodoList {trip} />
+
+  <Finale open={party} destination={trip.destination} count={trip.positions.length} people={trip.personIds.length} onclose={() => (party = false)} />
 
   {#if editing}<TripEditor {trip} onclose={() => (editing = false)} />{/if}
   {#if adding}
