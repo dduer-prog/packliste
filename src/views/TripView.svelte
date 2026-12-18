@@ -3,6 +3,7 @@
   import AddPosition from '../components/AddPosition.svelte';
   import Finale from '../components/Finale.svelte';
   import PackList from '../components/PackList.svelte';
+  import SendDialog from '../components/SendDialog.svelte';
   import TodoList from '../components/TodoList.svelte';
   import TripTag from '../components/TripTag.svelte';
   import { isComplete } from '../lib/domain/progress';
@@ -12,6 +13,7 @@
 
   let trip = $derived(currentTrip());
   let editing = $state(false);
+  let sending = $state(false);
   let adding = $state(false);
   let confirmDelete = $state(false);
 
@@ -48,7 +50,7 @@
 
 {#if trip}
   <TripTag {trip} persons={app.persons}>
-    <button class="btn primary"><Send size={16} strokeWidth={1.5} />Aufs Handy senden</button>
+    <button class="btn primary" onclick={() => (sending = true)}><Send size={16} strokeWidth={1.5} />Aufs Handy senden</button>
     <button class="btn secondary" aria-label="Reise bearbeiten" onclick={() => (editing = true)}><Pencil size={16} strokeWidth={1.5} />Bearbeiten</button>
     <button class="btn secondary" onclick={duplicate}><Copy size={16} strokeWidth={1.5} />Nochmal so</button>
     <button class="btn secondary" onclick={asTemplate} disabled={savedTpl}><BookmarkPlus size={16} strokeWidth={1.5} />{savedTpl ? 'Vorlage gespeichert' : 'Als Vorlage speichern'}</button>
@@ -69,6 +71,7 @@
 
   <Finale open={party} destination={trip.destination} count={trip.positions.length} people={trip.personIds.length} onclose={() => (party = false)} />
 
+  {#if sending}<SendDialog {trip} onclose={() => (sending = false)} />{/if}
   {#if editing}<TripEditor {trip} onclose={() => (editing = false)} />{/if}
   {#if adding}
     <AddPosition {trip} onclose={() => (adding = false)}
