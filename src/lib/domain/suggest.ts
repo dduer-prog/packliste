@@ -163,3 +163,13 @@ export function recompute(trip: Trip, products: Product[], persons: Person[]): T
   
   return newTrip;
 }
+/** Mitreisende geändert: Positionen entfernter Personen fallen weg, neue bekommen die Produkte, die schon in der Reise sind. */
+export function syncPersons(trip: Trip, products: Product[], persons: Person[]): Trip {
+  const before = new Set(trip.positions.filter((p) => p.personId !== FAMILY).map((p) => p.personId));
+  const kept = trip.positions.filter((p) => p.personId === FAMILY || trip.personIds.includes(p.personId));
+  const added = persons.filter((p) => trip.personIds.includes(p.id) && !before.has(p.id));
+  const inTrip = new Set(trip.positions.map((p) => p.productId));
+  const tripProducts = products.filter((p) => inTrip.has(p.id) && p.appliesTo !== 'family');
+  const fresh = buildPositions(tripProducts, added, { ...trip, personIds: added.map((p) => p.id) });
+  return { ...trip, positions: [...kept, ...fresh] };
+}

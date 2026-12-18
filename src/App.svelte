@@ -3,6 +3,8 @@
   import Sidebar from './components/Sidebar.svelte';
   import PersonsView from './views/PersonsView.svelte';
   import ProductsView from './views/ProductsView.svelte';
+  import TripView from './views/TripView.svelte';
+  import TripsView from './views/TripsView.svelte';
   import { requestPersist } from './lib/db';
   import { app, loadAll } from './lib/state.svelte';
 
@@ -20,7 +22,8 @@
         <div class="view">
           {#if app.view === 'products'}<ProductsView />
           {:else if app.view === 'persons'}<PersonsView />
-          {:else}<h1 class="page-title">Reisen</h1>{/if}
+          {:else if app.view === 'trip'}<TripView />
+          {:else}<TripsView />{/if}
         </div>
       {/key}
     {/if}

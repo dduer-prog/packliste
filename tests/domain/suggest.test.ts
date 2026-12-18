@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { appliesToPerson, buildPositions, recompute, ruleText, suggestQty, tripDays } from '../../src/lib/domain/suggest';
+import { appliesToPerson, buildPositions, recompute, ruleText, suggestQty, syncPersons, tripDays } from '../../src/lib/domain/suggest';
 import { FAMILY, type Person, type Product, type Trip } from '../../src/lib/domain/types';
 
 const mama: Person = { id: 'mama', name: 'Mama', isChild: false };
@@ -104,5 +104,17 @@ describe('recompute', () => {
   test('Positionen ohne Katalog-Produkt bleiben unverändert', () => {
     const t = trip({ positions: [{ id: 'x', name: 'Drachen', category: 'Sonstiges', personId: FAMILY, qty: 1, suggested: 1, ruleText: '', checked: false, manual: true, updatedAt: 0 }] });
     expect(recompute({ ...t, days: 3 }, [], persons).positions[0].qty).toBe(1);
+  });
+});
+
+describe('syncPersons', () => {
+  test('neue Person bekommt Positionen der Reise-Produkte, entfernte verliert ihre', () => {
+    const t = trip({ personIds: ['mama', 'papa'] });
+    t.positions = buildPositions([tshirt, kabel], persons, t);
+    const r = syncPersons({ ...t, personIds: ['mama', 'mia'] }, [tshirt, kabel, kuschel], persons);
+    expect(r.positions.filter((p) => p.name === 'T-Shirt').map((p) => [p.personId, p.qty])).toEqual([['mama', 7], ['mia', 9]]);
+    expect(r.positions.filter((p) => p.name === 'Ladekabel')).toHaveLength(1);
+    // Kuscheltier war nicht in der Reise, kommt auch für Mia nicht dazu
+    expect(r.positions.some((p) => p.name === 'Kuscheltier')).toBe(false);
   });
 });

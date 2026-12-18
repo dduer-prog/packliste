@@ -13,3 +13,7 @@ test('Prozent gerundet', () => expect(progress([pos(true), pos(false), pos(false
 test('leere Liste ist nicht fertig', () => expect(isComplete([])).toBe(false));
 test('alle abgehakt ist fertig', () => expect(isComplete([pos(true), pos(true)])).toBe(true));
 test('eine offen ist nicht fertig', () => expect(isComplete([pos(true), pos(false)])).toBe(false));
+test('zählt Positionen, nicht Stückzahlen', () => {
+  const big = { ...pos(true), qty: 7 };
+  expect(progress([big, { ...pos(false), qty: 3 }])).toEqual({ done: 1, total: 2, pct: 50 });
+});

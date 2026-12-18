@@ -1,0 +1,61 @@
+<script lang="ts">
+  import { Copy, Pencil, Send, Trash2 } from 'lucide-svelte';
+  import AddPosition from '../components/AddPosition.svelte';
+  import PackList from '../components/PackList.svelte';
+  import TripTag from '../components/TripTag.svelte';
+  import { newId, type Trip } from '../lib/domain/types';
+  import { app, currentTrip, deleteItem, go, saveTrip } from '../lib/state.svelte';
+  import TripEditor from './TripEditor.svelte';
+
+  let trip = $derived(currentTrip());
+  let editing = $state(false);
+  let adding = $state(false);
+  let confirmDelete = $state(false);
+
+  async function duplicate() {
+    const t: Trip = $state.snapshot(trip!) as Trip;
+    const copy: Trip = {
+      ...t, id: newId(), name: `${t.name} (Kopie)`, celebrated: false, start: undefined, end: undefined,
+      positions: t.positions.map((p) => ({ ...p, id: newId(), checked: false, review: undefined })),
+      todos: t.todos.map((d) => ({ ...d, id: newId(), done: false })),
+    };
+    await saveTrip(copy);
+    go('trip', copy.id);
+  }
+  async function del() {
+    await deleteItem('trips', trip!.id);
+    go('trips');
+  }
+</script>
+
+{#if trip}
+  <TripTag {trip} persons={app.persons}>
+    <button class="btn primary"><Send size={16} strokeWidth={1.5} />Aufs Handy senden</button>
+    <button class="btn secondary" aria-label="Reise bearbeiten" onclick={() => (editing = true)}><Pencil size={16} strokeWidth={1.5} />Bearbeiten</button>
+    <button class="btn secondary" onclick={duplicate}><Copy size={16} strokeWidth={1.5} />Nochmal so</button>
+    <button class="btn quiet danger" aria-label="Reise löschen" title="Reise löschen" onclick={() => (confirmDelete = true)}><Trash2 size={16} strokeWidth={1.5} /></button>
+  </TripTag>
+
+  {#if confirmDelete}
+    <div class="card confirm" role="alert">
+      <span>„{trip.name}“ mit allen Häkchen löschen?</span>
+      <button class="btn secondary" onclick={() => (confirmDelete = false)}>Behalten</button>
+      <button class="btn primary" onclick={del}>Löschen</button>
+    </div>
+  {/if}
+
+  <PackList {trip} persons={app.persons} onchange={saveTrip} onadd={() => (adding = true)} />
+
+  {#if editing}<TripEditor {trip} onclose={() => (editing = false)} />{/if}
+  {#if adding}
+    <AddPosition {trip} onclose={() => (adding = false)}
+      onadd={(list) => saveTrip({ ...($state.snapshot(trip) as Trip), positions: [...trip!.positions, ...list] })} />
+  {/if}
+{:else}
+  <p class="hint">Diese Reise gibt es nicht mehr</p>
+{/if}
+
+<style>
+  .confirm { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .confirm span { flex: 1; }
+</style>

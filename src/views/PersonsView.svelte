@@ -9,9 +9,11 @@
   async function add(e: SubmitEvent) {
     e.preventDefault();
     if (!name.trim()) return;
-    await savePerson({ id: newId(), name: name.trim(), isChild });
+    // erst leeren, dann speichern: schnelles Weitertippen landet sonst im alten Namen
+    const p = { id: newId(), name: name.trim(), isChild };
     name = '';
     isChild = false;
+    await savePerson(p);
   }
 </script>
 

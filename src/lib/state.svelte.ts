@@ -28,12 +28,13 @@ export function go(view: View, tripId?: Id): void {
 
 type Listed = 'persons' | 'products' | 'templates' | 'trips';
 
+// Erst die Ansicht aktualisieren (sofortiges Feedback), dann speichern
 async function upsert<T extends { id: Id }>(store: Listed, item: T): Promise<void> {
-  await put(store, item);
   const list = app[store] as unknown as T[];
   const i = list.findIndex((x) => x.id === item.id);
   if (i >= 0) list[i] = item;
   else list.push(item);
+  await put(store, item);
 }
 
 export const saveTrip = (t: Trip) => upsert('trips', { ...t, updatedAt: Date.now() });
