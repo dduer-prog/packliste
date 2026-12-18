@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Sidebar from './components/Sidebar.svelte';
+  import BackupView from './views/BackupView.svelte';
   import MobileView from './views/MobileView.svelte';
   import PersonsView from './views/PersonsView.svelte';
   import ProductsView from './views/ProductsView.svelte';
@@ -36,6 +37,7 @@
           {:else if app.view === 'templates'}<TemplatesView />
           {:else if app.view === 'todos'}<TodosView />
           {:else if app.view === 'review'}<ReviewView />
+          {:else if app.view === 'backup'}<BackupView />
           {:else}<TripsView />{/if}
         </div>
       {/key}
