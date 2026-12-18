@@ -34,6 +34,24 @@ describe('Kodierung', () => {
     const code = await encodeSnapshot({ ...snap(), v: 2 } as unknown as Snapshot);
     await expect(decodeSnapshot(code)).rejects.toMatchObject({ reason: 'unbekannte Version' });
   });
+  test('falsche Feldtypen werden abgelehnt', async () => {
+    const bad = [
+      { ...snap(), persons: [{ id: 1, name: 'X' }] },
+      { ...snap(), items: [{ ...snap().items[0], personId: 5 }] },
+      { ...snap(), items: [{ ...snap().items[0], qty: Infinity }] },
+      { ...snap(), items: [{ ...snap().items[0], qty: -1 }] },
+      { ...snap(), items: [{ ...snap().items[0], bag: 3 }] },
+      { ...snap(), start: 20270712 },
+      { ...snap(), days: 0 },
+    ];
+    for (const b of bad) await expect(decodeSnapshot(await encodeSnapshot(b as unknown as Snapshot))).rejects.toMatchObject({ reason: 'unvollständig' });
+  });
+  test('unbekannte Felder werden verworfen', async () => {
+    const s = { ...snap(1), extra: 'x', items: [{ ...snap(1).items[0], evil: 1 }] };
+    const d = await decodeSnapshot(await encodeSnapshot(s as unknown as Snapshot));
+    expect(d).not.toHaveProperty('extra');
+    expect(d.items[0]).not.toHaveProperty('evil');
+  });
   test('200 Positionen bleiben unter der Warngrenze', async () => {
     const url = shareUrl(await encodeSnapshot(snap(200)));
     expect(url.length).toBeLessThan(LINK_WARN_LENGTH);

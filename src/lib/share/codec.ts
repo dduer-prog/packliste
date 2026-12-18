@@ -59,7 +59,26 @@ export async function encodeSnapshot(s: Snapshot): Promise<string> {
   return toB64url(await pipe(new TextEncoder().encode(JSON.stringify(rest)), new CompressionStream('deflate-raw')));
 }
 
-const isStr = (x: unknown) => typeof x === 'string';
+const str = (x: unknown): string => {
+  if (typeof x !== 'string') throw 0;
+  return x;
+};
+const optStr = (x: unknown): string | undefined => (x === undefined || x === null ? undefined : str(x));
+const int = (x: unknown, min: number): number => {
+  if (typeof x !== 'number' || !Number.isInteger(x) || x < min || x > 100_000) throw 0;
+  return x;
+};
+const bool = (x: unknown): boolean => {
+  if (typeof x !== 'boolean') throw 0;
+  return x;
+};
+const list = <T>(x: unknown, f: (o: Record<string, unknown>) => T): T[] => {
+  if (!Array.isArray(x)) throw 0;
+  return x.map((o) => {
+    if (!o || typeof o !== 'object') throw 0;
+    return f(o);
+  });
+};
 
 export async function decodeSnapshot(code: string): Promise<Snapshot> {
   let data: Record<string, unknown>;
@@ -70,14 +89,21 @@ export async function decodeSnapshot(code: string): Promise<Snapshot> {
     throw new ShareLinkError('unvollständig');
   }
   if (data?.v !== 1) throw new ShareLinkError('unbekannte Version');
-  // Inhalt kommt von außen: Form prüfen, bevor die App damit arbeitet
-  const ok =
-    isStr(data.tripId) && isStr(data.name) && typeof data.days === 'number' &&
-    Array.isArray(data.persons) && Array.isArray(data.todos) && Array.isArray(data.items) &&
-    (data.items as SnapshotItem[]).every((i) => isStr(i?.id) && isStr(i.name) && isStr(i.category) && typeof i.qty === 'number' && typeof i.checked === 'boolean') &&
-    (data.todos as Todo[]).every((t) => isStr(t?.id) && isStr(t.text) && typeof t.done === 'boolean');
-  if (!ok) throw new ShareLinkError('unvollständig');
-  return data as unknown as Snapshot;
+  // Inhalt kommt von außen: jedes Feld prüfen und nur bekannte Felder übernehmen
+  try {
+    return {
+      v: 1, tripId: str(data.tripId), name: str(data.name), destination: optStr(data.destination),
+      start: optStr(data.start), end: optStr(data.end), days: int(data.days, 1),
+      persons: list(data.persons, (p) => ({ id: str(p.id), name: str(p.name) })),
+      items: list(data.items, (i) => ({
+        id: str(i.id), name: str(i.name), category: str(i.category), personId: str(i.personId),
+        qty: int(i.qty, 0), bag: optStr(i.bag), checked: bool(i.checked),
+      })),
+      todos: list(data.todos, (t) => ({ id: str(t.id), text: str(t.text), done: bool(t.done) })),
+    };
+  } catch {
+    throw new ShareLinkError('unvollständig');
+  }
 }
 
 export const shareUrl = (code: string): string => `${location.origin}/packliste/#l=${code}`;
