@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Sidebar from './components/Sidebar.svelte';
+  import PersonsView from './views/PersonsView.svelte';
+  import ProductsView from './views/ProductsView.svelte';
   import { requestPersist } from './lib/db';
   import { app, loadAll } from './lib/state.svelte';
 
@@ -16,7 +18,9 @@
     {#if app.loaded}
       {#key app.view + (app.tripId ?? '')}
         <div class="view">
-          <h1 class="page-title">Packliste</h1>
+          {#if app.view === 'products'}<ProductsView />
+          {:else if app.view === 'persons'}<PersonsView />
+          {:else}<h1 class="page-title">Reisen</h1>{/if}
         </div>
       {/key}
     {/if}

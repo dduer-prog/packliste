@@ -38,6 +38,12 @@ async function upsert<T extends { id: Id }>(store: Listed, item: T): Promise<voi
 
 export const saveTrip = (t: Trip) => upsert('trips', { ...t, updatedAt: Date.now() });
 export const saveProduct = (p: Product) => upsert('products', p);
+/** Mehrere Produkte auf einmal: erst alles speichern, dann eine Aktualisierung der Ansicht. */
+export async function saveProducts(list: Product[]): Promise<void> {
+  await Promise.all(list.map((p) => put('products', p)));
+  const ids = new Set(list.map((p) => p.id));
+  app.products = [...app.products.filter((p) => !ids.has(p.id)), ...list];
+}
 export const savePerson = (p: Person) => upsert('persons', p);
 export const saveTemplate = (t: Template) => upsert('templates', t);
 
