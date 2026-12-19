@@ -27,7 +27,7 @@
     </div>
     {#if children}<div class="actions">{@render children()}</div>{/if}
   </div>
-  <ProgressRing done={p.done} total={p.total} />
+  <div class="ring"><ProgressRing done={p.done} total={p.total} /></div>
 </section>
 
 <style>
@@ -50,6 +50,10 @@
   @media (max-width: 767px) {
     .tag { padding: 20px 20px 20px 56px; gap: 16px; }
     .tag::before { left: 20px; }
-    h1 { font-size: 36px; }
+    h1 { font-size: 36px; padding-right: 72px; }
+    /* Ring klein oben rechts, Knöpfe bekommen die volle Breite */
+    .tag { grid-template-columns: 1fr; }
+    .ring { position: absolute; top: 12px; right: 12px; transform: scale(0.6); transform-origin: top right; }
+    .actions > :global(.btn) { flex: 1 1 auto; }
   }
 </style>

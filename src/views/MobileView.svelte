@@ -101,7 +101,7 @@
     <Finale open={party} destination={current.destination} count={current.items.length} people={current.persons.length} onclose={() => (party = false)} />
   {:else}
     <header class="top">
-      <h1 class="page-title">Packliste</h1>
+      <h1 class="page-title">Empfangene Listen</h1>
       <button class="btn secondary" onclick={paste}><ClipboardPaste size={16} strokeWidth={1.5} />Link einfügen</button>
     </header>
     {#each lists as l (l.tripId)}
@@ -123,7 +123,7 @@
 </div>
 
 <style>
-  .mobile { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+  .mobile { max-width: 560px; width: 100%; margin: 0 auto; padding: 0 0 16px; display: flex; flex-direction: column; gap: 16px; }
   .error { margin: 0; padding: 12px 16px; color: var(--danger); }
   .back { align-self: flex-start; padding-left: 4px; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; }
@@ -149,7 +149,7 @@
   small { font-size: 12px; color: var(--t3); }
   .done .name { color: var(--t3); text-decoration: line-through; text-decoration-color: rgba(31, 27, 22, 0.3); }
   .qty { font: 500 16px/1 var(--sans); color: var(--t2); }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .list { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 20px; min-height: 64px; text-align: left; }
   .lname { font: 400 24px/1.1 var(--serif); }
   .guide { padding: 20px; }

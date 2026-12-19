@@ -23,5 +23,6 @@
   button:active:not(:disabled) { transform: scale(0.92); }
   output { width: 28px; text-align: center; font: 500 14px/20px var(--sans); display: inline-block; }
   .bump { animation: bump 260ms var(--ease); }
+  @media (max-width: 767px) { button { width: 36px; height: 36px; } }
   @keyframes bump { 40% { transform: translateY(-3px); color: var(--accent); } }
 </style>

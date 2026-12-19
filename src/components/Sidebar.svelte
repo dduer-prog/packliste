@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { Download, LayoutTemplate, ListChecks, Luggage, Package, Users } from 'lucide-svelte';
+  import { Download, Ellipsis, Inbox, LayoutTemplate, ListChecks, Luggage, Package, Users } from 'lucide-svelte';
+  import Dialog from './Dialog.svelte';
   import { backupOverdue } from '../lib/backup';
   import { app, go, type View } from '../lib/state.svelte';
   import type { Trip } from '../lib/domain/types';
@@ -20,6 +21,21 @@
     { view: 'templates', label: 'Vorlagen', icon: LayoutTemplate, count: () => app.templates.length },
     { view: 'todos', label: 'Vor der Abfahrt', icon: ListChecks },
   ];
+  // Handy: feste Leiste unten mit 4 Zielen und „Mehr“
+  const tabs: { view: View; label: string; icon: typeof Luggage }[] = [
+    { view: 'trips', label: 'Reisen', icon: Luggage },
+    { view: 'products', label: 'Produkte', icon: Package },
+    { view: 'templates', label: 'Vorlagen', icon: LayoutTemplate },
+    { view: 'todos', label: 'Abfahrt', icon: ListChecks },
+  ];
+  const more: { view: View; label: string; icon: typeof Luggage }[] = [
+    { view: 'persons', label: 'Personen', icon: Users },
+    { view: 'backup', label: 'Sicherung', icon: Download },
+    { view: 'received', label: 'Empfangene Listen', icon: Inbox },
+  ];
+  let moreOpen = $state(false);
+  let moreOn = $derived(more.some((m) => m.view === app.view));
+  function pick(v: View) { moreOpen = false; go(v); }
   const active = (v: View) => app.view === v || (v === 'trips' && (app.view === 'trip' || app.view === 'newTrip'));
 </script>
 
@@ -70,6 +86,29 @@
   </div>
 </aside>
 
+<nav class="tabbar glass" aria-label="Hauptmenü Handy">
+  {#each tabs as t (t.view)}
+    <button class="tab" class:on={active(t.view)} aria-current={active(t.view) ? 'page' : undefined} onclick={() => go(t.view)}>
+      <t.icon size={22} strokeWidth={1.5} /><span>{t.label}</span>
+    </button>
+  {/each}
+  <button class="tab" class:on={moreOn} aria-haspopup="dialog" onclick={() => (moreOpen = true)}>
+    <Ellipsis size={22} strokeWidth={1.5} /><span>Mehr</span>
+    {#if overdue}<span class="badge" aria-label="Sicherung fällig"></span>{/if}
+  </button>
+</nav>
+
+<Dialog open={moreOpen} title="Mehr" onclose={() => (moreOpen = false)}>
+  <div class="more">
+    {#each more as m (m.view)}
+      <button class="nav big" class:on={app.view === m.view} onclick={() => pick(m.view)}>
+        <m.icon size={18} strokeWidth={1.5} />{m.label}
+        {#if m.view === 'backup' && overdue}<span class="n due">fällig</span>{/if}
+      </button>
+    {/each}
+  </div>
+</Dialog>
+
 <style>
   .side {
     position: sticky; top: 0; height: 100vh; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;
@@ -94,4 +133,25 @@
   .foot { margin-top: auto; font-size: 12px; line-height: 16px; color: var(--t3); padding: 0 8px; }
   .due { color: var(--accent); font-weight: 500; font-size: 12px; }
   .due:hover { text-decoration: underline; }
+
+  .tabbar { display: none; }
+  .more { display: flex; flex-direction: column; gap: 4px; }
+  .nav.big { height: 48px; font-size: 16px; gap: 12px; }
+  @media (max-width: 767px) {
+    .side { display: none; }
+    /* Glas: schwebt über dem Inhalt */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
+      background: rgba(253, 251, 247, 0.72);
+    }
+    .tab {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 52px; border-radius: 10px; color: var(--t3); font-size: 11px; line-height: 14px;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .tab:active { background: rgba(31, 27, 22, 0.05); }
+    .tab.on { color: var(--accent); }
+    .badge { position: absolute; top: 8px; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  }
 </style>

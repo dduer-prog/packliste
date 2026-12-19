@@ -1,7 +1,7 @@
 import { getAll, getMeta, put, remove, type StoreName } from './db';
 import type { Id, Meta, Person, Product, Template, Trip } from './domain/types';
 
-export type View = 'trips' | 'trip' | 'newTrip' | 'products' | 'persons' | 'templates' | 'todos' | 'review' | 'backup';
+export type View = 'trips' | 'trip' | 'newTrip' | 'products' | 'persons' | 'templates' | 'todos' | 'review' | 'backup' | 'received';
 
 export const app = $state<{
   view: View;

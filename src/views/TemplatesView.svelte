@@ -79,7 +79,7 @@
 {/if}
 
 <style>
-  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .hint { margin: 0; }
   .list { list-style: none; margin: 0; padding: 8px; }
   li { display: grid; grid-template-columns: 1fr auto 36px; align-items: center; gap: 16px; min-height: 48px; padding: 0 4px 0 12px; border-radius: 8px; }
@@ -93,6 +93,6 @@
   .check { display: flex; align-items: center; gap: 8px; min-height: 28px; color: var(--t2); cursor: pointer; }
   .check input { width: 16px; height: 16px; accent-color: var(--accent); }
   textarea { height: auto; padding: 8px 12px; resize: vertical; font: inherit; }
-  .actions { display: flex; gap: 8px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .grow { flex: 1; }
 </style>

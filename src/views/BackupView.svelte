@@ -81,5 +81,5 @@
   .ok { margin: 0; color: var(--ok); }
   .error { margin: 0; }
   .ask { margin: 0 0 16px; color: var(--t2); }
-  .actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 </style>

@@ -116,7 +116,7 @@ import { buildPositions, recompute, syncPersons, tripDays } from '../lib/domain/
 </Dialog>
 
 <style>
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .span { grid-column: 1 / -1; }
   .info { margin: -8px 0 0; align-self: center; }
   .persons { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -129,7 +129,7 @@ import { buildPositions, recompute, syncPersons, tripDays } from '../lib/domain/
   .pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .pill.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(154, 95, 106, 0.3); }
   .pill:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   .grow { flex: 1; }
   .ask { margin: 0; color: var(--t2); }
   @media (max-width: 767px) { .grid { grid-template-columns: 1fr; } }

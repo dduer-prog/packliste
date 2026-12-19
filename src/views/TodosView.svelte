@@ -29,8 +29,8 @@
 {/if}
 
 <style>
-  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-  header select { width: auto; min-width: 200px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header select { width: auto; min-width: 200px; max-width: 100%; }
   .hint { margin: 0; }
   .empty { padding: 24px; color: var(--t2); }
   .btn.quiet { align-self: flex-start; }

@@ -39,4 +39,15 @@
   header { display: flex; align-items: center; justify-content: space-between; }
   h2 { font: 400 28px/1.1 var(--serif); }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  /* Handy: Blatt von unten über die ganze Breite */
+  @media (max-width: 767px) {
+    dialog, dialog.wide {
+      width: 100vw; max-width: 100vw; max-height: calc(100dvh - 24px); margin: auto 0 0; border-radius: 20px 20px 0 0; overflow-y: auto;
+    }
+    dialog[open] { animation: sheet 320ms var(--ease); }
+    .inner { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+    h2 { font-size: 24px; }
+    .close { width: 44px; height: 44px; justify-content: center; }
+  }
+  @keyframes sheet { from { transform: translateY(100%); } }
 </style>

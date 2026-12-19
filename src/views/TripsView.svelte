@@ -53,7 +53,7 @@
 {#if creating}<TripEditor onclose={() => { creating = false; if (app.view === 'newTrip') go('trips'); }} />{/if}
 
 <style>
-  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .empty { padding: 32px; display: flex; flex-direction: column; gap: 8px; }
   .empty h2 { font: 400 28px/1.1 var(--serif); }
   .empty p { margin: 0; color: var(--t2); max-width: 36rem; }
