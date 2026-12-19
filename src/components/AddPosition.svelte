@@ -72,9 +72,9 @@
 </Dialog>
 
 <style>
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .span { grid-column: 1 / -1; margin: 0; }
   .check { display: flex; align-items: center; gap: 8px; color: var(--t2); }
   .check input { width: 16px; height: 16px; accent-color: var(--accent); }
-  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 </style>

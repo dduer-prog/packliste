@@ -98,14 +98,14 @@
 </Dialog>
 
 <style>
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .span { grid-column: 1 / -1; margin: 0; }
   .persons { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
   legend { font-size: 13px; color: var(--t2); margin-bottom: 4px; padding: 0; }
   .check { display: flex; align-items: center; gap: 8px; color: var(--t2); }
   .check input { width: 16px; height: 16px; accent-color: var(--accent); }
   .wash { align-self: end; height: 40px; }
-  .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   .grow { flex: 1; }
   @media (max-width: 767px) { .grid { grid-template-columns: 1fr; } }
 </style>

@@ -111,4 +111,12 @@
   section { padding: 8px; }
   header { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 12px 8px; }
   h3 { font: 500 15px/20px var(--sans); }
+  /* Handy: Leiste untereinander, Knopf über die volle Breite */
+  @media (max-width: 767px) {
+    .bar { flex-direction: column; align-items: stretch; gap: 8px; }
+    .seg button { flex: 1; justify-content: center; }
+    .grow { display: none; }
+    .lists.persons { grid-template-columns: 1fr; }
+    section { padding: 4px; }
+  }
 </style>

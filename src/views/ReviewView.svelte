@@ -61,5 +61,5 @@
   .head { min-height: 32px; font-size: 13px; color: var(--t3); }
   .name { display: flex; flex-direction: column; }
   small { font-size: 12px; color: var(--t3); }
-  .actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 </style>

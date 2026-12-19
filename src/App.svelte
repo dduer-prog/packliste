@@ -11,10 +11,10 @@
   import TripView from './views/TripView.svelte';
   import TripsView from './views/TripsView.svelte';
   import { requestPersist } from './lib/db';
-  import { app, loadAll } from './lib/state.svelte';
+  import { app, go, loadAll } from './lib/state.svelte';
 
-  // Handy: geteilter Link oder schmaler Bildschirm. Fest beim Start, kein Wechsel mitten in der Arbeit
-  const mobile = location.hash.startsWith('#l=') || matchMedia('(max-width: 767px)').matches;
+  // Geteilter Link: direkt zu den empfangenen Listen, sonst volle App (auch auf dem Handy)
+  if (location.hash.startsWith('#l=')) go('received');
 
   onMount(() => {
     loadAll();
@@ -22,9 +22,6 @@
   });
 </script>
 
-{#if mobile}
-  <MobileView />
-{:else}
 <div class="shell">
   <Sidebar />
   <main class="main">
@@ -38,16 +35,22 @@
           {:else if app.view === 'todos'}<TodosView />
           {:else if app.view === 'review'}<ReviewView />
           {:else if app.view === 'backup'}<BackupView />
+          {:else if app.view === 'received'}<MobileView />
           {:else}<TripsView />{/if}
         </div>
       {/key}
     {/if}
   </main>
 </div>
-{/if}
 
 <style>
   .shell { display: grid; grid-template-columns: 256px 1fr; min-height: 100vh; max-width: 1520px; margin: 0 auto; }
   .main { padding: 32px 32px 64px; min-width: 0; }
   .view { display: flex; flex-direction: column; gap: 24px; }
+  /* Handy: Leiste unten statt Seitenleiste, Platz für die Leiste lassen */
+  @media (max-width: 767px) {
+    .shell { display: block; }
+    .main { padding: 16px 16px calc(88px + env(safe-area-inset-bottom)); }
+    .view { gap: 16px; }
+  }
 </style>

@@ -52,4 +52,11 @@
   .del { width: 28px; padding: 0; opacity: 0; transition: opacity 150ms var(--ease), color 150ms var(--ease); }
   .row:hover .del, .del:focus-visible { opacity: 1; }
   @media (hover: none) { .del { opacity: 1; } }
+  /* Handy: wer und Gepäck in die Unterzeile, Löschen immer sichtbar */
+  @media (max-width: 767px) {
+    .row, .row.compact { grid-template-columns: 24px 1fr auto 36px; gap: 4px 10px; padding: 6px 0 6px 8px; }
+    .row:not(.compact) .who { grid-row: 2; grid-column: 2; }
+    .row:not(.compact) .bag { grid-row: 2; grid-column: 3 / 5; width: 120px; height: 28px; justify-self: end; }
+    .del { width: 36px; height: 36px; opacity: 1; }
+  }
 </style>

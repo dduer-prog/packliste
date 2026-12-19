@@ -65,6 +65,6 @@
   .steps { margin: 0; padding-left: 20px; color: var(--t2); display: flex; flex-direction: column; gap: 4px; }
   .input { font-size: 12px; }
   .warn { margin: 0; color: var(--danger); font-size: 13px; }
-  .actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
   .status { margin: -8px 0 0; min-height: 16px; text-align: right; font-size: 13px; color: var(--ok); }
 </style>
