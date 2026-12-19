@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#9a5f6a"/>
+      <stop offset="1" stop-color="#85505a"/>
+    </radialGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#fdfbf7"/>
+      <stop offset="1" stop-color="#efe9df"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9d6b4"/>
+      <stop offset="1" stop-color="#c4a27a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#1f1b16" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- Anhänger -->
+  <g filter="url(#shadow)" transform="rotate(-8 512 600)">
+    <path d="M422 330 H602 L702 430 V790 Q702 834 658 834 H366 Q322 834 322 790 V430 Z" fill="url(#tag)"/>
+  </g>
+  <g transform="rotate(-8 512 600)">
+    <path d="M432 356 H592 L676 440 V786 Q676 808 654 808 H370 Q348 808 348 786 V440 Z" fill="none" stroke="#c4a27a" stroke-width="3" opacity="0.8"/>
+    <!-- Öse -->
+    <circle cx="512" cy="420" r="38" fill="none" stroke="url(#gold)" stroke-width="14"/>
+    <circle cx="512" cy="420" r="31" fill="#85505a"/>
+    <!-- Kordel durch die Öse -->
+    <path d="M500 424 C470 300 536 196 604 222 C668 246 640 330 526 424" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linecap="round"/>
+    <!-- Kompassstern -->
+    <g transform="translate(512 610)">
+      <circle r="92" fill="none" stroke="#9a5f6a" stroke-width="3" opacity="0.35"/>
+      <path d="M0 -122 L20 -20 L0 0 Z M0 122 L-20 20 L0 0 Z M-122 0 L-20 -20 L0 0 Z M122 0 L20 20 L0 0 Z" fill="#9a5f6a"/>
+      <path d="M0 -122 L-20 -20 L0 0 Z M0 122 L20 20 L0 0 Z M-122 0 L-20 20 L0 0 Z M122 0 L20 -20 L0 0 Z" fill="#85505a"/>
+      <path d="M0 -58 L9 -9 L58 0 L9 9 L0 58 L-9 9 L-58 0 L-9 -9 Z" fill="url(#gold)" transform="rotate(45)"/>
+      <circle r="10" fill="#fdfbf7" stroke="#c4a27a" stroke-width="4"/>
+    </g>
+    <!-- Adresslinien -->
+    <path d="M412 762 H612" stroke="#c4a27a" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>
